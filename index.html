@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .gallery-header h1 {
+            font-size: 2.2em;
+            color: #1a252f;
+            margin-bottom: 10px;
+        }
+
+        .gallery-header p {
+            color: #16a085;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background-color: #16a085;
+            margin: 15px auto 0 auto;
+        }
+
+        /* Responsives Grid-Layout */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .caption {
+            padding: 15px;
+            font-size: 0.95em;
+            color: #555;
+            border-top: 1px solid #eee;
+            background: #fff;
+        }
+
+.gallery-item a {
+    display: block;
+    overflow: hidden;
+}
+.gallery-item img {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.gallery-item img:hover {
+    transform: scale(1.03); /* Leichter Zoom-Effekt */
+    opacity: 0.9;          /* Leichtes Aufhellen */
+}
+
+
+    </style>
+
+
+</head>
+<body>
+
+<!-- Haupt-Header der Deutschland-Unterseite (Optimiert: Keine große Sonne, mehr Wolken, mehr Tannen, Kulturstätten & Auto) -->
+<header style="background: linear-gradient(rgba(13, 27, 42, 0.5), rgba(15, 23, 42, 0.85)), url('DEIN_HINTERGRUNDBILD.jpg') center/cover no-repeat; padding: 120px 20px 140px 20px; text-align: center; color: white; position: relative; overflow: hidden;">
+    
+    <!-- Dekorative Himmelselemente -->
+    <div class="sky-elements" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
+        <!-- Kleine, hohe Sonne (dezent platziert) -->
+        <div class="sun" style="position: absolute; top: 12%; right: 12%; width: 35px; height: 35px; background: #fffde7; border-radius: 50%; box-shadow: 0 0 25px 10px rgba(255, 253, 231, 0.3); opacity: 0.75;"></div>
+        
+        <!-- Wolke 1 (Links oben) -->
+        <svg style="position: absolute; top: 10%; left: 5%; width: 110px; fill: rgba(255, 255, 255, 0.22);" viewBox="0 0 100 100">
+            <path d="M20,60 C20,50 30,45 40,45 C45,35 60,35 65,45 C75,45 80,50 80,60 C80,70 20,70 20,60 Z"/>
+        </svg>
+
+        <!-- Wolke 2 (Zentral links) -->
+        <svg style="position: absolute; top: 22%; left: 18%; width: 150px; fill: rgba(255, 255, 255, 0.15);" viewBox="0 0 100 100">
+            <path d="M10,65 C10,53 22,48 33,48 C38,36 57,36 63,48 C75,48 85,53 85,65 C85,77 10,77 10,65 Z"/>
+        </svg>
+
+        <!-- Wolke 3 (Mitte rechts) -->
+        <svg style="position: absolute; top: 15%; right: 28%; width: 130px; fill: rgba(255, 255, 255, 0.18);" viewBox="0 0 100 100">
+            <path d="M15,60 C15,48 26,43 37,43 C42,32 60,32 66,43 C78,43 88,48 88,60 C88,72 15,72 15,60 Z"/>
+        </svg>
+
+        <!-- Wolke 4 (Zusätzlich - weit links unten) -->
+        <svg style="position: absolute; top: 35%; left: 8%; width: 120px; fill: rgba(255, 255, 255, 0.12);" viewBox="0 0 100 100">
+            <path d="M20,60 C20,50 30,45 40,45 C45,35 60,35 65,45 C75,45 80,50 80,60 C80,70 20,70 20,60 Z"/>
+        </svg>
+
+        <!-- Wolke 5 (Zusätzlich - nahe der Sonne) -->
+        <svg style="position: absolute; top: 8%; right: 5%; width: 100px; fill: rgba(255, 255, 255, 0.2);" viewBox="0 0 100 100">
+            <path d="M10,65 C10,53 22,48 33,48 C38,36 57,36 63,48 C75,48 85,53 85,65 C85,77 10,77 10,65 Z"/>
+        </svg>
+    </div>
+    
+    <div class="header-content" style="position: relative; z-index: 10; max-width: 900px; margin: 0 auto;">
+        <h1 style="font-size: 2.8em; margin: 0 0 15px 0; font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: bold; text-shadow: 2px 2px 5px rgba(0,0,0,0.7); line-height: 1.2;">
+            Auf Reisen – Zwischen majestätischen Welterbestätten und den wilden Pfaden des Schwarzwaldes.
+        </h1>
+        <p style="font-size: 1.25em; margin: 0 auto; line-height: 1.6; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); font-family: Arial, sans-serif; opacity: 0.95; max-width: 800px;">
+            Eine Entdeckungsreise durch den Südwesten: Von den monumentalen Domen und Klöstern am Oberrhein über die schroffen Buntsandsteine der Pfalz bis tief hinein in die mystischen Wälder und tosenden Wasserfälle des Schwarzwaldes.<br>(Teil 1)
+        </p>
+    </div>
+
+    <!-- Kultur- & Berg-Silhouette (Berge, Dome, Zinnen, reichlich Tannen & Auto) -->
+    <svg class="landscape-silhouette" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://w3.org" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 120px; margin: 0; z-index: 5;">
+        <!-- Hintere Bergkette (Dunkles Waldgrün/Grau mit Deckkraft) -->
+        <path d="M0,75 L150,55 L280,80 L420,45 L590,85 L720,50 L880,75 L1050,45 L1220,70 L1360,50 L1440,65 L1440,120 L0,120 Z" fill="#15261f" opacity="0.5"/>
+        
+        <!-- Mittlere Ebene: Kulturstätten, Dome und Tannenwälder -->
+        <g fill="#0e1d17" opacity="0.85">
+            <!-- Kulturstätte links: Romanischer Dom / Kirche -->
+            <path d="M110,75 L110,45 L125,45 L125,30 L130,30 L130,20 L132,20 L132,15 L133,20 L135,20 L135,30 L140,30 L140,45 L155,45 L155,75 Z" />
+            <rect x="115" y="48" width="6" height="12" />
+            <rect x="144" y="48" width="6" height="12" />
+            
+            <!-- Tannengruppe links -->
+            <polygon points="40,85 33,72 36,72 30,58 34,58 26,42 18,58 22,58 16,72 19,72 12,85" />
+            <polygon points="65,85 60,75 63,75 57,62 61,62 55,48 49,62 53,62 47,75 50,75 45,85" />
+            <polygon points="85,85 81,77 83,77 78,66 81,66 76,54 71,66 74,66 69,77 71,77 67,85" />
+            <polygon points="180,80 175,70 178,70 173,58 176,58 171,45 166,58 169,58 164,70 167,70 162,80" />
+
+            <!-- Kulturstätte Mitte: Schloß / Burgzinnen auf Hügel -->
+            <path d="M640,65 L640,40 L655,40 L655,45 L665,45 L665,40 L675,40 L675,45 L685,45 L685,35 L695,20 L700,20 L700,10 L702,10 L702,5 L703,10 L705,10 L705,20 L710,20 L720,35 L720,65 Z" />
+            
+            <!-- Großer Tannenwald Mitte-Rechts -->
+            <polygon points="750,75 742,60 745,60 738,45 742,45 735,30 728,45 732,45 725,60 728,60 720,75" />
+            <polygon points="780,80 773,65 776,65 770,52 774,52 768,38 762,52 766,52 760,65 763,65 755,80" />
+            <polygon points="810,75 804,62 807,62 801,50 804,50 798,38 792,50 795,50 789,62 792,62 785,75" />
+            <polygon points="840,80 833,65 836,65 830,52 833,52 827,35 821,52 824,52 818,65 821,65 813,80" />
+        </g>
+
+        <!-- Vorderste Ebene: Dichte Tannen-Silhouette & Auto für Tiefenwirkung -->
+        <g fill="#07100c">
+            <polygon points="250,120 242,100 246,100 238,80 243,80 235,60 227,80 232,80 224,100 228,100 220,120" />
+            <polygon points="290,120 283,105 286,105 280,90 284,90 278,72 272,90 276,90 270,105 273,105 265,120" />
+            <polygon points="330,120 322,102 325,102 318,85 322,85 315,65 308,85 312,85 305,102 308,102 300,120" />
+            
+            <!-- Kulturstätte rechts: Historisches Stadttor / Turm -->
+            <path d="M1120,95 L1120,50 L1135,35 L1150,50 L1150,95 Z M1130,95 L1130,70 C1130,65 1140,65 1140,70 L1140,95 Z" />
+            <polygon points="1110,120 1104,105 1107,105 1101,90 1105,90 1098,75 1091,90 1095,90 1089,105 1092,105 1085,120" />
+            <polygon points="1180,120 1173,102 1176,102 1170,85 1174,85 1168,68 1162,85 1166,85 1160,102 1163,102 1155,120" />
+
+            <!-- DAS AUTO (Rechts auf dem Grat der Bergkette platziert) -->
+            <!-- Höhenwert (Y) von 78 auf 46 angepasst, damit die Reifen auf der Linie aufsitzen -->
+            <g transform="translate(940, 46) scale(0.65)" fill="#07100c">
+                <!-- Corsa C Body: Kurze Front, steilere Scheibe, markante Ei-Form -->
+                <path d="M 5,30 Q 6,24 16,21 Q 25,17 42,6 Q 62,3 74,6 Q 84,10 88,18 L 92,30 L 92,35 L 86,37 L 8,37 Q 5,35 5,30 Z" />
+                <!-- Vorderrad (nach hinten versetzt für eine kurze Front) -->
+                <circle cx="25" cy="37" r="7" fill="#07100c" stroke="#15261f" stroke-width="1.5"/>
+                <!-- Hinterrad -->
+                <circle cx="74" cy="37" r="7" fill="#07100c" stroke="#15261f" stroke-width="1.5"/>
+            </g>
+            
+            <!-- Finale Tannengruppe ganz rechts -->
+            <polygon points="1350,120 1342,98 1346,98 1338,78 1343,78 1335,55 1327,78 1332,78 1324,98 1328,98 1320,120" />
+            <polygon points="1390,120 1383,102 1386,102 1380,85 1384,85 1378,65 1372,85 1376,85 1370,102 1373,102 1365,120" />
+        </g>
+    </svg>
+</header>
+
+<main>
+
+
+<!-- Section: Der Exotenwald Weinheim -->
+<section class="exotenwald-section" 
+         data-keywords="exotenwald, weinheim, wandern, wanderweg, mammutbaum, riesenmammutbaum, urweltmammutbaum, küstenmammutbaum, flusszeder, weihrauchzeder, herbst, herbstlaub, baden-württemberg, botanik, arboretum, hiking, forest, redwoods, autumn" 
+         style="padding: 60px 20px; max-width: 1200px; margin: 0 auto; font-family: Arial, sans-serif; color: #2c3e50;">
+<div class="gallery-container">
+    <div class="gallery-header">
+        <p>Herbstliche Impressionen</p>
+        <h1>Der Exotenwald Weinheim</h1>
+        <div class="divider"></div>
+    </div>
+
+    <div class="image-grid">
+        <!-- Bild 1: Blick auf Weinheim -->
+        <div class="gallery-item">
+            <a href="bild1.jpg" target="_blank">
+                <img src="bild1.jpg" alt="Blick durch Bäume auf die Altstadt von Weinheim mit Kirchturm">
+            </a>
+            <div class="caption">Blick auf die historische Altstadt und die Kirchtürme von Weinheim.</div>
+        </div>
+
+         <!-- Bild 2: Wanderweg mit Flusszeder -->
+        <div class="gallery-item">
+            <a href="bild2.jpg" target="_blank">
+                <img src="bild2.jpg" alt="Wanderweg im Exotenwald gesäumt von einer hohen Flusszeder (Kalifornische Weihrauchzeder) und Spaziergängern">
+            </a>
+            <div class="caption">Die markante Silhouette der Flusszeder säumt die naturbelassenen Wanderwege.
+               <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+               #flusszeder #weihrauchzeder #zeder #nadelbaum #exotenwald #weinheim #herbstwald #botanik #incensecedar #calocedrus #cedar #conifer #autumnforest #naturephotography
+		</span>
+	    </div>
+        </div>
+
+        <!-- Bild 3: Dichter Mammutbaumwald -->
+        <div class="gallery-item">
+            <a href="bild3.jpg" target="_blank">
+                <img src="bild3.jpg" alt="Dichter Bestand an Mammutbäumen mit rötlicher Rinde">
+            </a>
+            <div class="caption">Dichter Bestand nordamerikanischer Berg-Mammutbäume mit ihrer charakteristischen Rinde.
+               <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+		#mammutbaum #riesenmammutbaum #sequoia #baumriesen #borke #baumrinde #naturwunder #botanik #exotenwald #giantsequoia #redwood #bark #nature #botany #bigtrees
+		</span>
+            </div>
+        </div>
+
+        <!-- Bild 4: Verschiedene Nadelbäume -->
+        <div class="gallery-item">
+            <a href="bild4.jpg" target="_blank">
+                <img src="bild4.jpg" alt="Verschiedene immergrüne Nadelbäume im Exotenwald">
+            </a>
+            <div class="caption">Ein Hauch von Übersee: Eindrucksvolle Nadelgehölze aus aller Welt.
+               <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+               #exotenwald #weinheim #wanderweg #wandern #waldspaziergang #natur #herbst #herbstlaub #baumriesen #wald #ausflug #nature #hiking #forest #autumn #fall #woodland #naturephotography #travelgermany
+		</span>
+            </div>
+        </div>
+
+        <!-- Bild 5: Blick nach oben in die Baumkronen -->
+        <div class="gallery-item">
+            <a href="bild5.jpg" target="_blank">
+                <img src="bild5.jpg" alt="Froschperspektive in die hohen Baumkronen des Exotenwalds">
+            </a>
+            <div class="caption">Faszination Riesenbäume – Blick nach oben in das dichte Blätterdach.
+               <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+		#mammutbaum #riesenmammutbaum #sequoia #baumriesen #borke #baumrinde #naturwunder #botanik #exotenwald #giantsequoia #redwood #bark #nature #botany #bigtrees
+		</span>
+            </div>
+        </div>
+
+        <!-- Bild 6: Wanderweg im Herbstlaub -->
+        <div class="gallery-item">
+            <a href="bild6.jpg" target="_blank">
+                <img src="bild6.jpg" alt="Weggabelung im Exotenwald mit herbstlich gefärbten Laubbäumen">
+            </a>
+            <div class="caption">Das herbstliche Wechselspiel der Farben entlang der Pfade.
+            </div>
+        </div>
+
+        <!-- Bild 7: Waldweg mit hohen Nadelbäumen -->
+        <div class="gallery-item">
+            <a href="bild7.jpg" target="_blank">
+                <img src="bild7.jpg" alt="Ein naturbelassener Waldweg gesäumt von hohen Nadelbäumen im Exotenwald">
+            </a>
+            <div class="caption">Ein schattiger Waldweg führt vorbei an einer Vielzahl eindrucksvoller Nadelgehölze.
+               <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+               #exotenwald #weinheim #wanderweg #wandern #waldspaziergang #natur #herbst #herbstlaub #baumriesen #wald #ausflug #nature #hiking #forest #autumn #fall #woodland #naturephotography #travelgermany
+		</span>
+            </div>
+        </div>
+
+        <!-- Bild 8: Blick hinab auf die Weggabelung -->
+        <div class="gallery-item">
+            <a href="bild8.jpg" target="_blank">
+                <img src="bild8.jpg" alt="Blick von oben auf einen abfallenden Waldweg und eine Kurve">
+            </a>
+            <div class="caption">Der geschwungene Pfad bietet immer wieder neue Perspektiven auf den dichten Waldbestand.
+               <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+               #exotenwald #weinheim #wanderweg #wandern #waldspaziergang #natur #herbst #herbstlaub #baumriesen #wald #ausflug #nature #hiking #forest #autumn #fall #woodland #naturephotography #travelgermany
+		</span>
+             </div>
+        </div>
+
+        <!-- Bild 9: Mammutbäume mit typischer Borke -->
+        <div class="gallery-item">
+            <a href="bild9.jpg" target="_blank">
+                <img src="bild9.jpg" alt="Eine Spaziergängerin steht neben riesigen Riesenmammutbäumen mit ihrer charakteristischen, dicken, rötlichen Borke">
+            </a>
+            <div class="caption">Die dicke, faserige Borke der Berg-Mammutbäume schützt die Riesen seit Generationen vor Waldbränden.
+               <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+		#mammutbaum #riesenmammutbaum #sequoia #baumriesen #borke #baumrinde #naturwunder #botanik #exotenwald #giantsequoia #redwood #bark #nature #botany #bigtrees
+		</span>
+	    </div>
+        </div>
+
+       <!-- Bild 10: Blick in die Krone des Urweltmammutbaums -->
+        <div class="gallery-item">
+            <a href="bild10.jpg" target="_blank">
+                <img src="bild10.jpg" alt="Blick am Stamm empor in die ausladende, grüne Krone eines Urweltmammutbaums">
+            </a>
+            <div class="caption">Der Urweltmammutbaum – ein lebendes Fossil, das im Winter seine Nadeln abwirft.
+              <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+		#urweltmammutbaum #lebendesfossil #metasequoia #mammutbaum #borke #schössling #austrieb #botanik #exotenwald #dawnredwood #livingfossil #nature #botany #youngshoot #treebark
+		</span>
+              </div>
+        </div>
+
+        <!-- Bild 11: Nahaufnahme der gefurchten Borke -->
+        <div class="gallery-item">
+            <a href="bild11.jpg" target="_blank">
+                <img src="bild11.jpg" alt="Detailaufnahme der tief gefurchten, rötlich-braunen Borke des Urweltmammutbaums">
+            </a>
+            <div class="caption">Charakteristisch: Die tief gefurchte, faserige Rinde am mächtigen Stamm.
+              <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+		#urweltmammutbaum #lebendesfossil #metasequoia #mammutbaum #borke #schössling #austrieb #botanik #exotenwald #dawnredwood #livingfossil #nature #botany #youngshoot #treebark
+		</span>
+	    </div>
+        </div>
+
+        <!-- Bild 12: Junger Urweltmammutbaum-Trieb am Boden -->
+        <div class="gallery-item">
+            <a href="bild12.jpg" target="_blank">
+                <img src="bild12.jpg" alt="Ein winziger, hellgrüner Trieb eines Urweltmammutbaums wächst auf dem von braunen Nadeln bedeckten Waldboden">
+            </a>
+            <div class="caption">Die nächste Generation: Ein zarter Schössling inmitten des herbstlichen Nadelteppichs.
+              <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+		#urweltmammutbaum #lebendesfossil #metasequoia #mammutbaum #borke #schössling #austrieb #botanik #exotenwald #dawnredwood #livingfossil #nature #botany #youngshoot #treebark
+		</span>
+	     </div>
+        </div>
+
+	<!-- Bild 13: Blick nach oben in die Baumkronen -->
+        <div class="gallery-item">
+            <a href="bild13.jpg" target="_blank">
+                <img src="bild13.jpg" alt="Blick aus der Froschperspektive an den rötlichen Stämmen empor in die dichten, grünen Kronen von Küstenmammutbäumen">
+            </a>
+            <div class="caption">Majestätische Höhen: Blick hinauf in das dichte Kronendach der Küstenmammutbäume.
+               <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+		#küstenmammutbaum #mammutbaum #baumkrone #holzstapel #stecklinge #vermehrung #zweige #immergrün #exotenwald #coastredwood #sequoiasempervirens #canopy #woodpile #cuttings #propagation #evergreen #nature
+		</span>
+	    </div>
+        </div>
+
+        <!-- Bild 14: Stämme der Küstenmammutbäume mit Holzstapel -->
+        <div class="gallery-item">
+            <a href="bild14.jpg" target="_blank">
+                <img src="bild14.jpg" alt="Zwei mächtige Stämme von Küstenmammutbäumen im Wald mit einem ordentlich aufgeschichteten Holzstapel im Vordergrund">
+            </a>
+            <div class="caption">Die imposanten, geraden Stämme ragen hinter aufgeschichtetem Totholz empor.
+              <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+		#küstenmammutbaum #mammutbaum #baumkrone #holzstapel #stecklinge #vermehrung #zweige #immergrün #exotenwald #coastredwood #sequoiasempervirens #canopy #woodpile #cuttings #propagation #evergreen #nature
+		</span>
+	    </div>
+        </div>
+
+        <!-- Bild 15: Nahaufnahme der Zweige für Stecklinge -->
+        <div class="gallery-item">
+            <a href="bild15.jpg" target="_blank">
+                <img src="bild15.jpg" alt="Nahaufnahme von frisch austreibenden, hellgrünen Nadelzweigen eines Küstenmammutbaums">
+            </a>
+            <div class="caption">Vermehrung im Blick: Aus diesen vitalen, immergrünen Zweigen lassen sich erfolgreich Stecklinge gewinnen.
+              <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+		#küstenmammutbaum #mammutbaum #baumkrone #holzstapel #stecklinge #vermehrung #zweige #immergrün #exotenwald #coastredwood #sequoiasempervirens #canopy #woodpile #cuttings #propagation #evergreen #nature
+		</span>
+	    </div>
+        </div>
+
+
+    </div>
+</div>
+
+
+</section>
+
+
+
+<!-- Section: Der Kaiserdom zu Speyer -->
+<section class="speyer-dom-section" 
+         data-keywords="speyer, dom, kaiserdom, unesco, weltkulturerbe, domplatz, stadthaus, romanik, kathedrale, pfalz, kirchenarchitektur, geschichte, reisefotografie, speyer cathedral, unesco world heritage, romanesque architecture" 
+         style="padding: 60px 20px; max-width: 1200px; margin: 0 auto; font-family: Arial, sans-serif; color: #2c3e50;">
+<div class="gallery-container">
+    <div class="gallery-header">
+        <p>Majestätische Welterbestätten</p>
+        <h1>Der Kaiserdom zu Speyer</h1>
+        <div class="divider"></div>
+    </div>
+
+    <div class="image-grid">
+        <!-- Bild 18: Blick durch die Hauptstraße zum Domportal (Ehemals Bild 3) -->
+        <div class="gallery-item">
+            <a href="bild18.jpg" target="_blank">
+                <img src="bild18.jpg" alt="Blick durch die breite Fußgängerzone gesäumt von historischen Gebäuden direkt auf die Hauptfassade des Speyerer Doms">
+            </a>
+            <div class="caption">Die Via Triumphalis: Blick entlang der Maximilianstraße direkt auf die prachtvolle Westfassade.
+               <span class="hashtag-block">#maximilianstraße #domvorplatz #speyer #stadtansicht #weltkulturerbe</span>
+            </div>
+        </div>
+
+        <!-- Bild 17: Domplatz und Historisches Stadthaus (Bleibt Bild 2) -->
+        <div class="gallery-item">
+            <a href="bild17.jpg" target="_blank">
+                <img src="bild17.jpg" alt="Der gepflasterte Domplatz in Speyer mit Spaziergängern, Pollern und dem prachtvollen barocken Stadthaus im Hintergrund">
+            </a>
+            <div class="caption">Belebte Geschichte: Der weitläufige Domplatz mit Blick auf das historische Stadthaus Speyer.
+               <span class="hashtag-block">#domplatz #stadthaus #speyer #barock #altstadt #pfalz</span>
+            </div>
+        </div>
+
+        <!-- Bild 16: Westbau des Doms vom Domnapf aus (Ehemals Bild 1) -->
+        <div class="gallery-item">
+            <a href="bild16.jpg" target="_blank">
+                <img src="bild16.jpg" alt="Die monumentale rot-braune Sandsteinfassade und die Westtürme des Speyerer Doms unter bewölktem Himmel">
+            </a>
+            <div class="caption">Monumentale Romanik: Der majestätische Westbau des Doms ragt über die Baumkronen.
+               <span class="hashtag-block">#speyererdom #kaiserdom #romanik #architektur #weltkulturerbe #unesco</span>
+            </div>
+        </div>
+
+        <!-- Bild 20: Monumentales Mittelschiff und Hauptaltar (Ehemals Bild 5) -->
+        <div class="gallery-item">
+            <a href="bild20.jpg" target="_blank">
+                <img src="bild20.jpg" alt="Das riesige, hohe Mittelschiff des Speyerer Doms mit gewaltigen Pfeilern, dem Hauptaltar und einem von der Decke hängenden Triumphkreuz">
+            </a>
+            <div class="caption">Ehrfurchtgebietende Weite: Das monumentale Mittelschiff mit Blick zum Altarraum und dem Triumphkreuz.
+               <span class="hashtag-block">#mittelschiff #hauptaltar #triumphkreuz #kaiserdom #innenarchitektur</span>
+            </div>
+        </div>
+
+        <!-- Bild 19: Blick von der Orgelempore/Galerie (Ehemals Bild 4) -->
+        <div class="gallery-item">
+            <a href="bild19.jpg" target="_blank">
+                <img src="bild19.jpg" alt="Innenansicht des Speyerer Doms von einer Empore mit Blick vorbei an den Orgelpfeifen durch die endlosen romanischen Rundbogen-Arkaden">
+            </a>
+            <div class="caption">Flucht der Bögen: Der faszinierende Blick entlang der Emporengalerie vorbei an der Hauptorgel.
+               <span class="hashtag-block">#dominnenraum #orgel #arkaden #rundbogen #kirchenschiff #romanik</span>
+            </div>
+        </div>
+
+        <!-- Bild 21: Ostapsis mit Zwerggalerie (Bleibt Bild 6) -->
+        <div class="gallery-item">
+            <a href="bild21.jpg" target="_blank">
+                <img src="bild21.jpg" alt="Außenansicht der runden Sandstein-Ostapsis des Doms mit Besuchern im Vordergrund und der filigranen Zwerggalerie unter dem Dachrand">
+            </a>
+            <div class="caption">Meisterhafte Steinkunst: Die mächtige Ostapsis mit ihrer berühmten, umlaufenden Zwerggalerie.
+               <span class="hashtag-block">#ostapsis #zwerggalerie #speyererdom #sandstein #apsis #kirchenbau</span>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<!-- Section: Das UNESCO-Welterbe Kloster Maulbronn -->
+<section class="maulbronn-section" 
+         data-keywords="kloster maulbronn, maulbronn, unesco, weltkulturerbe, zisterzienser, abtei, klosterhof, fachwerk, gotik, romanik, baden-württemberg, klosterkirche, reisefotografie, maulbronn monastery, cistercian abbey, medieval architecture" 
+         style="padding: 60px 20px; max-width: 1200px; margin: 0 auto; font-family: Arial, sans-serif; color: #2c3e50;">
+<div class="gallery-container">
+    <div class="gallery-header">
+        <p>Majestätische Welterbestätten</p>
+        <h1>Das Zisterzienserkloster Maulbronn</h1>
+        <div class="divider"></div>
+    </div>
+
+    <div class="image-grid">
+        <!-- Bild 22 Blick auf den Klosterhof -->
+        <div class="gallery-item">
+            <a href="bild22.jpg" target="_blank">
+                <img src="bild22.jpg" alt="Blick über eine alte Steinmauer auf die historischen Fachwerkhäuser im Innenhof von Kloster Maulbronn">
+            </a>
+            <div class="caption">Idyllischer Klosterhof: Historische Fachwerkkunst hinter wehrhaften Mauern.
+               <span class="hashtag-block">#klostermaulbronn #klosterhof #fachwerk #mittelalter #weltkulturerbe #unesco #badenwürttemberg</span>
+            </div>
+        </div>
+
+        <!-- Bild 23: Der weite, nasse Klosterhof -->
+        <div class="gallery-item">
+            <a href="bild23.jpg" target="_blank">
+                <img src="bild23.jpg" alt="Weite Perspektive über den nassen, glänzenden Pflasterboden des Klosterhofs hin zu den umliegenden Fachwerkbauten">
+            </a>
+            <div class="caption">Nach dem Sommerregen: Die weite Klosteranlage strahlt eine tiefe Ruhe aus.
+               <span class="hashtag-block">#klosteranlage #architekturfotografie #historischerort #germanytravel #ausflugsziel</span>
+            </div>
+        </div>
+
+        <!-- Bild 24: Innenansicht mit Chorgestühl (Umgrehte Version) -->
+        <div class="gallery-item">
+            <a href="bid24.jpg" target="_blank">
+                <img src="bild24.jpg" alt="Innenansicht der Klosterkirche Maulbronn mit Blick durch das hölzerne Chorgestühl hin zum hellen Fenster">
+            </a>
+            <div class="caption">Ort der Einkehr: Das meisterhaft geschnitzte Chorgestühl im sakralen Licht der Kirche.
+               <span class="hashtag-block">#kircheninnenraum #chorgestühl #sakralbau #zisterzienser #monasteryinterior #schnitzkunst</span>
+            </div>
+        </div>
+
+        <!-- Bild 25: Brunnen und Westfassade -->
+        <div class="gallery-item">
+            <a href="bild25.jpg" target="_blank">
+                <img src="bild25.jpg" alt="Ein historischer Brunnen im Vordergrund mit plätscherndem Wasser vor der berühmten Vorhalle der Klosterkirche">
+            </a>
+            <div class="caption">Lebendiges Element: Der historische Brunnen vor der berühmten Vorhalle („Paradies“).
+               <span class="hashtag-block">#klosterbrunnen #paradies #vorhalle #plätschern #wasserkunst #welterbe</span>
+            </div>
+        </div>
+
+        <!-- Bild 26: Sandsteingebäude mit Holztor -->
+        <div class="gallery-item">
+            <a href="bild26.jpg" target="_blank">
+                <img src="bild26.jpg" alt="Ein massives Wirtschaftsgebäude aus Sandsteinquader-Mauerwerk mit einem großen, runden Holztor">
+            </a>
+            <div class="caption">Mittelalterliches Handwerk: Massives Sandsteinmauerwerk der alten Wirtschaftsgebäude.
+               <span class="hashtag-block">#wirtschaftsgebäude #sandstein #mauerwerk #architekturdetails #altesgemäuer</span>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<!-- Section: Der Luisenpark Mannheim -->
+<section class="luisenpark-section" 
+         data-keywords="luisenpark, mannheim, chinesischer garten, teehaus, pavillon, wasserfall, steinbrücke, hängebrücke, gartenkunst, asiatisch, wächterlöwe, baden-württemberg, reisefotografie, luisenpark mannheim, chinese garden, gewächshaus, tropenhaus, botanischer garten, kakteen, schmetterlinge, lisztaffen, kakaobaum, baum der reisenden, bananenstaude, exotisch, botanik, reisefotografie" 
+         style="padding: 60px 20px; max-width: 1200px; margin: 0 auto; font-family: Arial, sans-serif; color: #2c3e50;">
+<div class="gallery-container">
+    <div class="gallery-header">
+        <p>Oasen der Ruhe</p>
+        <h1>Fernöstliche Architektur im Luisenpark Mannheim<br> und Exoten unter Glas</h1>
+        <div class="divider"></div>
+    </div>
+
+    <div class="image-grid">
+        <!-- Bild 27: Hängebrücke -->
+        <div class="gallery-item">
+            <a href="bild27.jpg" target="_blank">
+                <img src="bild27.jpg" alt="Eine rustikale Holzbohlen-Hängebrücke mit Kettengeländer führt durch dichtes, grünes Gebüsch">
+            </a>
+            <div class="caption">Abenteuerliche Pfade: Eine urige Hängebrücke führt über die idyllischen Wasserläufe des Parks.
+               <span class="hashtag-block">#luisenpark #mannheim #hängebrücke #holzbrücke #naturpfad #grüne_oase</span>
+            </div>
+        </div>
+
+        <!-- Bild 28: Chinesischer Pavillon -->
+        <div class="gallery-item">
+            <a href="bild28.jpg" target="_blank">
+                <img src="bild28.jpg" alt="Ein geschwungener Treppenweg führt hinauf zu einem traditionellen chinesischen Pavillon mit schwarzem Pagodendach">
+            </a>
+            <div class="caption">Harmonie in Stein und Holz: Der filigrane Pagoden-Pavillon auf der begrünten Anhöhe.
+               <span class="hashtag-block">#chinesischergarten #pagode #pavillon #gartenkunst #fernöstlich #parklandschaft</span>
+            </div>
+        </div>
+
+        <!-- Bild 29: Eingangstor Nahaufnahme -->
+        <div class="gallery-item">
+            <a href="bild29.jpg" target="_blank">
+                <img src="bild29.jpg" alt="Nahaufnahme des monumentalen chinesischen Eingangstors mit kunstvollen Steinlöwen im Vordergrund und dem Teehaus dahinter">
+            </a>
+            <div class="caption">Traditionelle Wächter: Die steinernen Löwen flankieren das prachtvolle rote Eingangstor zum Garten.
+               <span class="hashtag-block">#wächterlöwe #chinesischearchitektur #kultur #tradition #detailverliebt</span>
+            </div>
+        </div>
+
+       <!-- Bild 30: Zweistöckiges Teehaus (Neu) -->
+        <div class="gallery-item">
+            <a href="bild30.jpg" target="_blank">
+                <img src="bild30.jpg" alt="Das prachtvolle, zweistöckige chinesische Teehaus mit geschwungenen Ziegeldächern steht direkt an einer verzierten Steinbrücke">
+            </a>
+            <div class="caption">Meisterhafte Baukunst: Das traditionelle, mehrstöckige Teehaus thront majestätisch am Ufer des Teichs.
+               <span class="hashtag-block">#teehaus #chinesisches_teehaus #architektur #pagodendach #wasserreflexion #traditionell</span>
+            </div>
+        </div>
+
+         <!-- Bild 31: Das Kakteenhaus -->
+        <div class="gallery-item">
+            <a href="bild31.jpg" target="_blank">
+                <img src="bild31.jpg" alt="Blick entlang des Gewächshauses auf meterhohe, verzweigte Säulenkakteen und exotische Dorngewächse">
+            </a>
+            <div class="caption">Wüstenflair unter Glas: Imposante, meterhohe Säulenkakteen ragen empor zum Glasdach.
+               <span class="hashtag-block">#kakteenhaus #säulenkakteen #wüstenpflanzen #dornen #naturwunder #gewächshaus</span>
+            </div>
+        </div>
+
+        <!-- Bild 32: Schmetterlinge -->
+        <div class="gallery-item">
+            <a href="bild32.jpg" target="_blank">
+                <img src="bild32.jpg" alt="Mehrere dunkle tropische Schmetterlinge sitzen gut getarnt im dichten Geäst und den Luftwurzeln eines Baumes">
+            </a>
+            <div class="caption">Filigrane Exoten: Tropische Schmetterlinge rasten gut getarnt im dichten Luftwurzelgeflecht.
+               <span class="hashtag-block">#schmetterlinge #tropenhaus #schmetterlingshaus #tarntracht #insekten #zoologie</span>
+            </div>
+        </div>
+
+         <!-- Bild 33: Lisztaffen -->
+        <div class="gallery-item">
+            <a href="bild33.jpg" target="_blank">
+                <img src="bild33.jpg" alt="Eine Gruppe kleiner Lisztaffen mit ihrer charakteristischen weißen Haarmähne klettert auf dicken Tauen">
+            </a>
+            <div class="caption">Lebhafte Baumbewohner: Eine Gruppe seltener Lisztaffen balanciert geschickt auf den Kletterseilen.
+               <span class="hashtag-block">#lisztaffen #krallenaffen #primaten #artenschutz #tierfotografie #exoten</span>
+            </div>
+        </div>
+
+        <!-- Bild 34: Baum der Reisenden -->
+        <div class="gallery-item">
+            <a href="bild34.jpg" target="_blank">
+                <img src="bild34.jpg" alt="Eine große Ravenala, auch Baum der Reisenden genannt, mit ihren markanten, fächerförmig angeordneten Blättern">
+            </a>
+            <div class="caption">Madagassische Fächerkunst: Der imposante Baum der Reisenden besticht durch seine Geometrie.
+               <span class="hashtag-block">#baumderreisenden #ravenala #fächerblätter #exotischebäume #palmenhaus</span>
+            </div>
+        </div>
+
+        <!-- Bild 35: Bananenblätter Nahaufnahme -->
+        <div class="gallery-item">
+            <a href="bild35.jpg" target="_blank">
+                <img src="bild35.jpg" alt="Nahaufnahme von riesigen, sattgrünen Bananenblättern direkt unter dem gläsernen Dach des Gewächshauses">
+            </a>
+            <div class="caption">Blätterdach aus Samt: Beeindruckende Nahaufnahme der riesigen Bananenblätter unter der Glaskuppel.
+               <span class="hashtag-block">#bananenblatt #makrofotografie #blattstruktur #grünesparadies #lichtundschatten</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+
+<!-- Section: Die wilden Pfade des Schwarzwaldes -->
+<section class="schwarzwald-section" 
+         data-keywords="schwarzwald, nationalpark, buhlbachsee, karsee, lotharpfad, wandern, wanderweg, tannenwald, fichten, naturpfad, totholz, grinden, moos, baden-württemberg, reisefotografie, black forest, hiking trail, glacial lake" 
+         style="padding: 60px 20px; max-width: 1200px; margin: 0 auto; font-family: Arial, sans-serif; color: #2c3e50;">
+<div class="gallery-container">
+    <div class="gallery-header">
+        <p>Wilde Pfade</p>
+        <h1>Der Nationalpark Schwarzwald & seine Karseen</h1>
+        <div class="divider"></div>
+    </div>
+
+    <div class="image-grid">
+        <!-- Übergeordnetes Erklärungsfeld (erstreckt sich über alle 3 Spalten) -->
+        <div class="gallery-item" style="grid-column: 1 / -1; background-color: #ffffff; border-left: 4px solid #2c3e50; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 10px;">
+            <div style="padding: 25px; box-sizing: border-box;">
+                <h3 style="margin: 0 0 10px 0; font-size: 1.25em; color: #2c3e50; font-weight: 700;"></h3>
+                <p style="margin: 0; font-size: 1em; line-height: 1.6; color: #4a5568;">
+                Ein verschlungener Wurzelpfad, junge Fichten und saftige Farne erobern den Waldboden zurück, majestätischen dicht bewaldeten Bergrücken, ein stiller dunkler <strong>Karsee</strong>, eiszeitlicher <strong>Buhlbachsee</strong>, moosbewachsener Steindamm mit einem eisernen Schieberwehr verläuft am Abfluss des Sees, typische Schwingrasenmatten und Birken säumen das dunkle Moorwasser, Steine komplett mit dickem grünem Moos bewachsen, ein schmaler <strong>Holzbohlensteg</strong>, Mahnmal des Orkans, <strong>Lotharpfad, Triberger Wasserfällen</strong> (den höchsten Wasserfällen Deutschlands außerhalb der Alpen),  aktiver <strong>Granit-Steinbruch</strong>:<br><br>
+<b>(Übrigens waren wir auf der gesamten Wanderung allein unterwegs.)</b>
+                </p>
+            </div>
+        </div>
+
+        <!-- REIHE 1 -->
+        <!-- Bild 36 -->
+        <div class="gallery-item">
+            <a href="bild36.jpg" target="_blank">
+                <img src="bild36.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+        <!-- Bild 37 -->
+        <div class="gallery-item">
+            <a href="bild37.jpg" target="_blank">
+                <img src="bild37.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+        <!-- Bild 38 -->
+        <div class="gallery-item">
+            <a href="bild38.jpg" target="_blank">
+                <img src="bild38.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+
+        <!-- REIHE 2 -->
+        <!-- Bild 39 -->
+        <div class="gallery-item">
+            <a href="bild39.jpg" target="_blank">
+                <img src="bild39.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+        <!-- Bild 40 -->
+        <div class="gallery-item">
+            <a href="bild40.jpg" target="_blank">
+                <img src="bild40.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+        <!-- Bild 41 -->
+        <div class="gallery-item">
+            <a href="bild41.jpg" target="_blank">
+                <img src="bild41.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+
+        <!-- REIHE 3 -->
+        <!-- Bild 42 -->
+        <div class="gallery-item">
+            <a href="bild42.jpg" target="_blank">
+                <img src="bild42.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+        <!-- Bild 43 -->
+        <div class="gallery-item">
+            <a href="bild43.jpg" target="_blank">
+                <img src="bild43.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+        <!-- Bild 44 -->
+        <div class="gallery-item">
+            <a href="bild44.jpg" target="_blank">
+                <img src="bild44.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+
+        <!-- REIHE 4 -->
+        <!-- Bild 45 -->
+        <div class="gallery-item">
+            <a href="bild45.jpg" target="_blank">
+                <img src="bild45.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+        <!-- Bild 46 -->
+        <div class="gallery-item">
+            <a href="bild46.jpg" target="_blank">
+                <img src="bild46.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+        <!-- Bild 47 -->
+        <div class="gallery-item">
+            <a href="bild47.jpg" target="_blank">
+                <img src="bild47.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+
+        <!-- REIHE 5 -->
+        <!-- Bild 48 -->
+        <div class="gallery-item">
+            <a href="bild48.jpg" target="_blank">
+                <img src="bild48.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+        <!-- Bild 49 -->
+        <div class="gallery-item">
+            <a href="bild49.jpg" target="_blank">
+                <img src="bild49.jpg" alt="">
+            </a>
+            <div class="caption"></div>
+        </div>
+
+
+    </div>
+</div>
+</section>
+
+<div id="YFB_"><script type="text/javascript" async src="https://www.yogizaehler.de/Besucherzaehler/z_003.php?id=6871368217&besucher&f1=lime&f2=$DDDDDD&f3=$8B78FE&f4=$5050BB&f5=white"></script></div><noscript><img src="https://www.yogizaehler.de/Besucherzaehler/z_000.php?id=6871368217" alt=""></noscript>
+
+</main>
+
+
+<!-- Zurück nach oben Schaltfläche -->
+    <div style="text-align: center; margin: 50px 0 30px 0;">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'});" 
+                style="padding: 12px 24px; font-size: 16px; font-family: sans-serif; background-color: #2c5e50; color: white; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: background 0.2s;"
+                onmouseover="this.style.backgroundColor='#1f443a'" 
+                onmouseout="this.style.backgroundColor='#2c5e50'">
+            ↑ Zurück nach oben
+        </button>
+    </div>
+
+    <!-- Fußzeile mit Besucherzähler & einklappbarem Impressum -->
+    <footer style="text-align: center; padding: 20px 20px 40px 20px; font-family: sans-serif; border-top: 1px solid #eee; margin-top: 40px;">
+
+        
+
+
+<br><br>
+
+        <!-- Einklappbares Impressum -->
+        <div style="max-width: 600px; margin: 0 auto;">
+            <details style="background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 10px; cursor: pointer; text-align: left;">
+                <summary style="font-weight: bold; color: #333; outline: none; user-select: none; padding: 5px;">⚖️ Impressum anzeigen / ausblenden</summary>
+                <div class="impressum-content" style="padding: 15px 5px 5px 5px; font-size: 0.9em; color: #444; line-height: 1.5; cursor: default;" onclick="event.stopPropagation();">
+                    <p style="margin: 0 0 12px 0;"><strong>Diensteanbieter gemäß § 5 DDG:</strong><br>
+                    Michael Thate<br>
+                    Malteserstr. 9<br>
+                    12247 Berlin</p>
+                    
+                    <p style="margin: 0;"><strong>Kontakt:</strong><br>
+                    E-Mail: o00mt@fn.de</p>
+                </div>
+            </details>
+        </div>
+    </footer>
+
+    
+
+</body>
+</html>
